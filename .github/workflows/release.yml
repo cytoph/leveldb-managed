@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write # required for NuGet trusted publishing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Extract version from tag
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: dotnet build LevelDb.Managed.slnx -c Release -p:Version=$VERSION
+
+      - name: Test LevelDb.Managed
+        run: dotnet run --project tests/LevelDb.Managed.Tests -c Release --no-build
+
+      - name: Test LevelDb.Managed.Chromium
+        run: dotnet run --project tests/LevelDb.Managed.Chromium.Tests -c Release --no-build
+
+      - name: Pack
+        run: |
+          dotnet pack src/LevelDb.Managed -c Release -p:Version=$VERSION --no-build -o packages
+          dotnet pack src/LevelDb.Managed.Chromium -c Release -p:Version=$VERSION --no-build -o packages
+
+      - name: NuGet login (trusted publishing)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: cytoph
+
+      - name: Push to NuGet
+        run: dotnet nuget push "packages/*.nupkg" --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" packages/*.nupkg packages/*.snupkg --title "$GITHUB_REF_NAME" --generate-notes
