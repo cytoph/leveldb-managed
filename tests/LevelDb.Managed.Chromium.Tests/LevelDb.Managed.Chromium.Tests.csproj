@@ -11,10 +11,13 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <UseNewTestingPlatform>true</UseNewTestingPlatform>
     <RootNamespace>LevelDbManaged.Chromium.Tests</RootNamespace>
+    <UserSecretsId>leveldb-managed-chromium-tests</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.11" />
     <PackageReference Include="xunit.v3" Version="4.0.0" />
   </ItemGroup>
 
