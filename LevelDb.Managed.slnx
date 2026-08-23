@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LevelDb.Managed.Chromium/LevelDb.Managed.Chromium.csproj" />
+    <Project Path="src/LevelDb.Managed/LevelDb.Managed.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LevelDb.Managed.Chromium.Tests/LevelDb.Managed.Chromium.Tests.csproj" />
+    <Project Path="tests/LevelDb.Managed.Tests/LevelDb.Managed.Tests.csproj" />
+  </Folder>
+</Solution>
