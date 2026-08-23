@@ -12,6 +12,12 @@
     <RootNamespace>LevelDbManaged</RootNamespace>
   </PropertyGroup>
 
+  <!-- Package-specific NuGet metadata; shared metadata in ../Directory.Build.props -->
+  <PropertyGroup>
+    <Description>Pure managed .NET implementation of the LevelDB storage format - lock-free reading of live databases, append-only writing, and raw record access for forensic use. No native binaries, no P/Invoke.</Description>
+    <PackageTags>leveldb;database;key-value;storage;managed;forensics</PackageTags>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Snappier" Version="1.3.1" />
   </ItemGroup>

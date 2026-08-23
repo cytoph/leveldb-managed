@@ -12,6 +12,12 @@
     <RootNamespace>LevelDbManaged.Chromium</RootNamespace>
   </PropertyGroup>
 
+  <!-- Package-specific NuGet metadata; shared metadata in ../Directory.Build.props -->
+  <PropertyGroup>
+    <Description>Chromium Local Storage decoding on top of LevelDb.Managed - string key/value access per storage key to the Local Storage stores of Chrome, Electron, and CEF apps.</Description>
+    <PackageTags>leveldb;chromium;localstorage;local-storage;chrome;electron;cef;forensics</PackageTags>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\LevelDb.Managed\LevelDb.Managed.csproj" />
   </ItemGroup>
