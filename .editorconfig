@@ -217,3 +217,7 @@ charset = utf-8
 
 # IDE0290: Use primary constructor
 dotnet_diagnostic.IDE0290.severity = silent
+
+# Suppress CA1707 for test files (underscores in method names are intentional for readability)
+[tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = silent
