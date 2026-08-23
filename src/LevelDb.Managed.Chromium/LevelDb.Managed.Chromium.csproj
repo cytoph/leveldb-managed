@@ -9,10 +9,15 @@
     <AnalysisMode>Recommended</AnalysisMode>
     <AnalysisLevel>latest</AnalysisLevel>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>LevelDbManaged.Chromium</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\LevelDb.Managed\LevelDb.Managed.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LevelDb.Managed.Chromium.Tests" />
   </ItemGroup>
 
 </Project>
