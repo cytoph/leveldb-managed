@@ -105,3 +105,8 @@
 *.sln      text eol=crlf
 *.slnx     text eol=crlf
 *.csproj   text eol=crlf
+
+# Project-specific rules
+
+# Chromium-authored fixture bytes - never CRLF-normalize these
+tests/fixtures/** -text

@@ -1,0 +1,12 @@
+{
+  "https://alpha.fixture.example": {
+    "count": "42",
+    "emoji": "😀",
+    "overwritten": "new",
+    "theme": "dark"
+  },
+  "https://beta.fixture.example": {
+    "json": "{\"a\":1,\"b\":[true,null]}",
+    "key with spaces": "value with ümlauts"
+  }
+}
