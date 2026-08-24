@@ -84,7 +84,7 @@ public class LogReaderTests : TempDirFixture
     {
         // Arrange
         byte[] complete = Fragment([0x01], type: 1);
-        byte[] truncated = Fragment([0x02, 0x03], type: 1)[..6];
+        byte[] truncated = Fragment([0x02, 0x03], type: 1).AsSpan(0, 6).ToArray();
         byte[] file = [.. complete, .. truncated];
 
         // Act

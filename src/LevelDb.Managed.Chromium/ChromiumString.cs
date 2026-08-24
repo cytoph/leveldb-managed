@@ -15,7 +15,7 @@ internal static class ChromiumString
         byte prefix = data[0];
         ReadOnlySpan<byte> payload = data[1..];
 
-        if (prefix == Latin1Prefix) return Encoding.Latin1.GetString(payload);
+        if (prefix == Latin1Prefix) return EncodingCompat.Latin1.GetString(payload);
 
         if (prefix != Utf16Prefix) throw new InvalidDataException($"Unknown Chromium string encoding prefix {prefix}.");
 
@@ -23,7 +23,13 @@ internal static class ChromiumString
         // legally contain lone surrogates, which Encoding.Unicode replaces with U+FFFD in both directions.
         if (payload.Length % 2 != 0) throw new InvalidDataException($"UTF-16 Chromium string payload has odd length {payload.Length}.");
 
-        return new string(MemoryMarshal.Cast<byte, char>(payload));
+        ReadOnlySpan<char> characters = MemoryMarshal.Cast<byte, char>(payload);
+
+#if NET
+        return new string(characters);
+#else
+        return new string(characters.ToArray());
+#endif
     }
 
     public static byte[] Encode(string value)
@@ -42,7 +48,7 @@ internal static class ChromiumString
 
         if (fitsLatin1)
         {
-            return [Latin1Prefix, .. Encoding.Latin1.GetBytes(value)];
+            return [Latin1Prefix, .. EncodingCompat.Latin1.GetBytes(value)];
         }
 
         // Raw UTF-16 code-unit copy rather than Encoding.Unicode.GetBytes: see Decode for why.

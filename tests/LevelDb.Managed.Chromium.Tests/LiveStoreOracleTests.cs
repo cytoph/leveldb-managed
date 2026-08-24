@@ -46,7 +46,7 @@ public class LiveStoreOracleTests : TempDirFixture
 
         foreach (string storageKey in sut.EnumerateStorageKeys())
         {
-            actual[storageKey] = new Dictionary<string, string>(sut.GetItems(storageKey));
+            actual[storageKey] = sut.GetItems(storageKey).ToDictionary(p => p.Key, p => p.Value);
         }
 
         // Assert
@@ -78,7 +78,12 @@ public class LiveStoreOracleTests : TempDirFixture
         ProcessStartInfo startInfo = new()
         {
             FileName = oraclePython,
+#if NET
             ArgumentList = { scriptPath, storeDir },
+#else
+            Arguments = $"\"{scriptPath}\" \"{storeDir}\"",
+#endif
+            UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             StandardOutputEncoding = Encoding.UTF8,

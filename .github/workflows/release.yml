@@ -9,8 +9,12 @@ permissions:
   id-token: write # required for NuGet trusted publishing
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   release:
     runs-on: ubuntu-latest
+    needs: ci
     steps:
       - uses: actions/checkout@v5
 
@@ -23,12 +27,6 @@ jobs:
 
       - name: Build
         run: dotnet build LevelDb.Managed.slnx -c Release -p:Version=$VERSION
-
-      - name: Test LevelDb.Managed
-        run: dotnet run --project tests/LevelDb.Managed.Tests -c Release --no-build
-
-      - name: Test LevelDb.Managed.Chromium
-        run: dotnet run --project tests/LevelDb.Managed.Chromium.Tests -c Release --no-build
 
       - name: Pack
         run: |

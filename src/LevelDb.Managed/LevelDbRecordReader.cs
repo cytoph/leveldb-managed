@@ -7,8 +7,14 @@ namespace LevelDbManaged;
 /// <summary>Streams every record of a LevelDB directory in file order, without merge semantics - the forensic raw layer.</summary>
 public sealed partial class LevelDbRecordReader
 {
+#if NET
     [GeneratedRegex(@"^\d{6}\.(ldb|log|sst)$")]
     private static partial Regex DataFileRegex();
+#else
+    private static readonly Regex s_dataFileRegex = new(@"^\d{6}\.(ldb|log|sst)$", RegexOptions.Compiled);
+
+    private static Regex DataFileRegex() => s_dataFileRegex;
+#endif
 
     private readonly string _directory;
 
