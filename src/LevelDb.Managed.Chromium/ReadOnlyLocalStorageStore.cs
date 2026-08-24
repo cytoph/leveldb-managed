@@ -24,7 +24,7 @@ public class ReadOnlyLocalStorageStore : IDisposable
         {
             if (entry.Key.Length > s_metaPrefix.Length && entry.Key.AsSpan(0, s_metaPrefix.Length).SequenceEqual(s_metaPrefix))
             {
-                yield return Encoding.Latin1.GetString(entry.Key.AsSpan(s_metaPrefix.Length));
+                yield return EncodingCompat.Latin1.GetString(entry.Key.AsSpan(s_metaPrefix.Length));
             }
         }
     }
@@ -73,5 +73,5 @@ public class ReadOnlyLocalStorageStore : IDisposable
         }
     }
 
-    private protected static byte[] BuildRecordPrefix(string storageKey) => [0x5F, .. Encoding.Latin1.GetBytes(storageKey), 0x00];
+    private protected static byte[] BuildRecordPrefix(string storageKey) => [0x5F, .. EncodingCompat.Latin1.GetBytes(storageKey), 0x00];
 }

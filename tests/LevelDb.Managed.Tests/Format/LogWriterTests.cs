@@ -7,6 +7,8 @@ namespace LevelDbManaged.Tests.Format;
 
 public class LogWriterTests : TempDirFixture
 {
+    private static readonly Random s_random = new();
+
     private static byte[] Act(byte[] record, long existingLogLength) => LogWriter.Frame(record, existingLogLength);
 
     [Fact]
@@ -22,7 +24,7 @@ public class LogWriterTests : TempDirFixture
         result.Should().HaveCount(10);
         BinaryPrimitives.ReadUInt16LittleEndian(result.AsSpan(4)).Should().Be(3);
         result[6].Should().Be(1);
-        result[7..].Should().Equal(record);
+        result.AsSpan(7).ToArray().Should().Equal(record);
     }
 
     [Fact]
@@ -35,7 +37,7 @@ public class LogWriterTests : TempDirFixture
         byte[] result = Act(record, existingLogLength: LogReader.BlockSize - 5);
 
         // Assert
-        result[..5].Should().Equal(0x00, 0x00, 0x00, 0x00, 0x00);
+        result.AsSpan(0, 5).ToArray().Should().Equal(0x00, 0x00, 0x00, 0x00, 0x00);
         result[11].Should().Be(1);
         result.Should().HaveCount(5 + 7 + 1);
     }
@@ -45,7 +47,7 @@ public class LogWriterTests : TempDirFixture
     {
         // Arrange - 20 bytes of block space left (13 payload bytes fit), record needs 20 payload bytes
         byte[] record = new byte[20];
-        Random.Shared.NextBytes(record);
+        s_random.NextBytes(record);
 
         // Act
         byte[] result = Act(record, existingLogLength: LogReader.BlockSize - 20);
@@ -69,7 +71,7 @@ public class LogWriterTests : TempDirFixture
         byte[] filler = new byte[FillerPayloadLength(existingLogLength)];
         byte[] fillerFramed = existingLogLength > 0 ? LogWriter.Frame(filler, 0) : [];
         byte[] record = new byte[recordLength];
-        Random.Shared.NextBytes(record);
+        s_random.NextBytes(record);
 
         // Act
         byte[] framed = Act(record, fillerFramed.Length);

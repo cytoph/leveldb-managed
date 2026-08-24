@@ -73,7 +73,7 @@ public class SstableReaderTests : TempDirFixture
         byte[] file = SstableBuilder.Build([(key, [0x10])], compress: false);
         int dataBlockLength = FindFirstBlockLength(file);
         file[dataBlockLength] = 2;
-        byte[] storedWithType = file[..(dataBlockLength + 1)];
+        byte[] storedWithType = file.AsSpan(0, dataBlockLength + 1).ToArray();
         uint maskedCrc = Crc32C.Mask(Crc32C.Compute(storedWithType));
         BinaryPrimitives.WriteUInt32LittleEndian(file.AsSpan(dataBlockLength + 1), maskedCrc);
 

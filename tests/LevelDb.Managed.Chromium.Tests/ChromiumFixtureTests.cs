@@ -20,7 +20,7 @@ public class ChromiumFixtureTests
 
         foreach (string storageKey in sut.EnumerateStorageKeys())
         {
-            actual[storageKey] = new Dictionary<string, string>(sut.GetItems(storageKey));
+            actual[storageKey] = sut.GetItems(storageKey).ToDictionary(p => p.Key, p => p.Value);
         }
 
         // Assert

@@ -1,4 +1,6 @@
+#if NET
 using System.Runtime.Intrinsics.X86;
+#endif
 
 namespace LevelDbManaged.Format;
 
@@ -15,19 +17,21 @@ internal static class Crc32C
     {
         uint state = ~crc;
 
+#if NET
         if (Sse42.IsSupported)
         {
             foreach (byte value in data)
             {
                 state = Sse42.Crc32(state, value);
             }
+
+            return ~state;
         }
-        else
+#endif
+
+        foreach (byte value in data)
         {
-            foreach (byte value in data)
-            {
-                state = s_table[(state ^ value) & 0xFF] ^ (state >> 8);
-            }
+            state = s_table[(state ^ value) & 0xFF] ^ (state >> 8);
         }
 
         return ~state;

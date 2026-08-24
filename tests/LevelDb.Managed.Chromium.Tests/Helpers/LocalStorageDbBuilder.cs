@@ -25,7 +25,7 @@ internal static class LocalStorageDbBuilder
         File.WriteAllBytes(Path.Combine(directory, "000004.log"), framed);
     }
 
-    public static byte[] RecordKey(string storageKey, string scriptKey) => [0x5F, .. Encoding.Latin1.GetBytes(storageKey), 0x00, .. ChromiumString.Encode(scriptKey)];
+    public static byte[] RecordKey(string storageKey, string scriptKey) => [0x5F, .. EncodingCompat.Latin1.GetBytes(storageKey), 0x00, .. ChromiumString.Encode(scriptKey)];
 
-    public static byte[] MetaKey(string storageKey) => [.. "META:"u8, .. Encoding.Latin1.GetBytes(storageKey)];
+    public static byte[] MetaKey(string storageKey) => [.. "META:"u8, .. EncodingCompat.Latin1.GetBytes(storageKey)];
 }

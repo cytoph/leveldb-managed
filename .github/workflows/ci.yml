@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 jobs:
   test:
@@ -19,7 +20,25 @@ jobs:
         run: dotnet build LevelDb.Managed.slnx -c Release
 
       - name: Test LevelDb.Managed
-        run: dotnet run --project tests/LevelDb.Managed.Tests -c Release --no-build
+        run: dotnet run --project tests/LevelDb.Managed.Tests -c Release -f net10.0 --no-build
 
       - name: Test LevelDb.Managed.Chromium
-        run: dotnet run --project tests/LevelDb.Managed.Chromium.Tests -c Release --no-build
+        run: dotnet run --project tests/LevelDb.Managed.Chromium.Tests -c Release -f net10.0 --no-build
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build LevelDb.Managed.slnx -c Release
+
+      - name: Test LevelDb.Managed (net472)
+        run: dotnet run --project tests/LevelDb.Managed.Tests -c Release -f net472 --no-build
+
+      - name: Test LevelDb.Managed.Chromium (net472)
+        run: dotnet run --project tests/LevelDb.Managed.Chromium.Tests -c Release -f net472 --no-build
